@@ -558,3 +558,10 @@ body.con-mouse .glow { opacity: 1; }
 .servicio h2 { font-size: 17px; }
 .modelo p a, .faq a, .lead a, .servicio a { text-decoration: underline; text-underline-offset: 2px; }
 .bento { content-visibility: auto; contain-intrinsic-size: auto 1400px; }
+
+/* Fotos profesionales (resumen) */
+.fotos { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fotos figure { margin: 0; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; background: var(--panel); }
+.fotos img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+.fotos figcaption { padding: 10px 12px; font-size: 13px; color: var(--muted, inherit); }
+@media (min-width: 900px) { .fotos { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

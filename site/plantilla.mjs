@@ -1,7 +1,7 @@
 // Plantilla HTML del sitio. Cada página se genera completa en el servidor (sin depender de JS),
 // en español y en inglés, con su propio <head>: título, descripción, canonical, hreflang,
 // Open Graph, Twitter y datos estructurados.
-import { SITIO, PERFIL, STACK, STACK_EN, SERVICIOS, PROYECTOS, AREA_EN, AREA_COLOR, CARRERA, MODELOS, FAQ, COMPROMISOS, PAGINAS, ORDEN_TABS, TAB_NOMBRE, RUTA_PROYECTO } from './datos.mjs';
+import { SITIO, PERFIL, STACK, STACK_EN, SERVICIOS, PROYECTOS, AREA_EN, AREA_COLOR, CARRERA, MODELOS, FAQ, COMPROMISOS, PAGINAS, ORDEN_TABS, TAB_NOMBRE, RUTA_PROYECTO, FOTOS } from './datos.mjs';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const WA_TXT = { es: 'Hola Iván, vi tu web y quiero hablar de un proyecto', en: "Hi Iván, I saw your website and I'd like to talk about a project" };
@@ -10,7 +10,7 @@ const wa = (l) => `${SITIO.whatsapp}?text=${encodeURIComponent(WA_TXT[l])}`;
 const TX = {
   es: {
     saltar: 'Saltar al contenido', tema: 'Cambiar tema', pausa: 'Pausar animaciones', escribeme: 'Escríbeme', idioma: 'Idioma',
-    inicio: 'Iván Ramírez, inicio', fotoAlt: 'Iván René Ramírez Castro en su escritorio, con dos pantallas y un portátil',
+    inicio: 'Iván Ramírez, inicio', fotoAlt: 'Retrato de Iván René Ramírez Castro, sonriendo, con camisa blanca', fotosTit: 'En el trabajo',
     disponible: 'Disponible', pronombre: 'él', rolA: 'Ingeniero de Software',
     bio: 'Diseño, construyo y opero software que llega a producción y se queda funcionando: pagos, crédito digital, IoT, IA aplicada y nube. Hablas directo conmigo, el que lo programa.',
     ctaWa: 'Escríbeme por WhatsApp', remoto: 'remoto', horaLocal: 'hora local (UTC−5)', socio: 'Socio en', titulo: 'Ingeniero de Sistemas · Javeriana',
@@ -37,7 +37,7 @@ const TX = {
   },
   en: {
     saltar: 'Skip to content', tema: 'Switch theme', pausa: 'Pause animations', escribeme: 'Message me', idioma: 'Language',
-    inicio: 'Iván Ramírez, home', fotoAlt: 'Iván René Ramírez Castro at his desk, with two monitors and a laptop',
+    inicio: 'Iván Ramírez, home', fotoAlt: 'Portrait of Iván René Ramírez Castro, smiling, wearing a white shirt', fotosTit: 'At work',
     disponible: 'Available', pronombre: 'he/him', rolA: 'Software Engineer',
     bio: 'I design, build and run software that reaches production and stays up: payments, digital lending, IoT, applied AI and cloud. You talk directly to me, the one who writes the code.',
     ctaWa: 'Message me on WhatsApp', remoto: 'remote', horaLocal: 'local time (UTC−5)', socio: 'Partner at', titulo: 'Systems Engineer · Javeriana',
@@ -188,6 +188,8 @@ function panelResumen(l, ctx) {
 </div>
 <div class="bloque"><div class="bloque-h"><h2 class="h2">${t.fijados}</h2><a class="link-btn" href="${rutaDe('proyectos', l)}"><span>${t.verTodos}</span> ${ico('i-arrow')}</a></div>
   <div class="pins pins-mini">${PROYECTOS.slice(0, 3).map((p) => pin(p, l, ctx, true)).join('')}</div></div>
+<div class="bloque"><div class="bloque-h"><h2 class="h2">${t.fotosTit}</h2></div>
+  <ul class="fotos">${FOTOS.map((f) => `<li><figure>${picture(`/img/fotos/${f.slug}`, f[l], { anchos: [480, 960], sizes: '(max-width: 700px) 46vw, 220px', w: f.w, h: f.h })}<figcaption>${esc(f[l])}</figcaption></figure></li>`).join('')}</ul></div>
 <div class="bloque"><div class="bloque-h"><h2 class="h2">${t.faqTit}</h2><a class="link-btn" href="${rutaDe('preguntas', l)}"><span>${TAB_NOMBRE.preguntas[l]}</span> ${ico('i-arrow')}</a></div>
   <div class="faq">${FAQ.slice(0, 3).map((f) => `<article><h3>${esc(f[l][0])}</h3><p>${esc(f[l][1])}</p></article>`).join('')}</div></div>`;
 }

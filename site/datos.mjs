@@ -192,3 +192,11 @@ export const TAB_NOMBRE = {
   trayectoria: { es: 'Trayectoria', en: 'Career' }, preguntas: { es: 'Preguntas', en: 'FAQ' }, contacto: { es: 'Contacto', en: 'Contact' },
 };
 export const RUTA_PROYECTO = { es: (s) => `/proyectos/${s}/`, en: (s) => `/en/projects/${s}/` };
+
+// Fotos profesionales (sesión de estudio y escenas de trabajo). Fuente: site/fuentes/fotos/<slug>.jpg; variantes en site/img/fotos.
+export const FOTOS = [
+  { slug: 'escritorio', w: 2000, h: 1333, es: 'Programando en mi escritorio', en: 'Coding at my desk' },
+  { slug: 'pizarra', w: 2000, h: 1333, es: 'Explicando la arquitectura de un sistema', en: 'Walking through a system architecture' },
+  { slug: 'charla', w: 1500, h: 2000, es: 'Charla técnica en un evento', en: 'Tech talk at an event' },
+  { slug: 'tame', w: 1600, h: 2000, es: 'En Tame, Arauca', en: 'In Tame, Arauca' },
+];

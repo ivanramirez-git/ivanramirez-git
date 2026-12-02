@@ -3,10 +3,11 @@
 import sharp from 'sharp';
 import { mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { PROYECTOS } from '../site/datos.mjs';
+import { PROYECTOS, FOTOS } from '../site/datos.mjs';
 
 const OUT = fileURLToPath(new URL('../site/img/', import.meta.url));
 await mkdir(OUT + 'proyectos', { recursive: true });
+await mkdir(OUT + 'fotos', { recursive: true });
 
 for (const w of [240, 360, 480, 640]) {
   const base = sharp('site/fuentes/foto-ivan.jpg').resize(w, w);
@@ -27,4 +28,13 @@ for (const p of PROYECTOS) {
     await r.clone().webp({ quality: 72 }).toFile(`${OUT}proyectos/${p.slug}-${w}.webp`);
   }
   console.log(p.slug, meta.width + 'x' + meta.height, '→ 16:10');
+}
+
+for (const f of FOTOS) {
+  for (const w of [480, 960]) {
+    const r = sharp(`site/fuentes/fotos/${f.slug}.jpg`).resize(w);
+    await r.clone().avif({ quality: 52, effort: 6 }).toFile(`${OUT}fotos/${f.slug}-${w}.avif`);
+    await r.clone().webp({ quality: 74 }).toFile(`${OUT}fotos/${f.slug}-${w}.webp`);
+  }
+  console.log('foto', f.slug);
 }
